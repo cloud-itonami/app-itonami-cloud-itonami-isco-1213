@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1213
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitypolicyplanningisco1213.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1213")
+  (:iri-base "https://itonami.cloud/ns/community-policy-planning-isco-1213#")
+
+  (class :community-policy-planning-isco-1213/MandateSet
+    (:extends [:kotoba/Resource])
+    (:implements [:community-policy-planning-isco-1213/DomainGovernedArtifact])
+    (:primary-key :community-policy-planning-isco-1213/mandateSetId)
+    (:required [:community-policy-planning-isco-1213/mandateSetId :community-policy-planning-isco-1213/organizationName :community-policy-planning-isco-1213/jurisdictionCount :community-policy-planning-isco-1213/registeredAt :community-policy-planning-isco-1213/isActive])
+    (:invariant "∀ proposal ∈ Proposals: scope(proposal) ∈ mandateSet(organization)")
+    (:meaning "Hard invariant — a proposal's scope must be a member of the organization's registered mandate set. Jurisdiction is a set, not a mood."))
+
+  (class :community-policy-planning-isco-1213/PolicyProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:community-policy-planning-isco-1213/DomainGovernedArtifact])
+    (:primary-key :community-policy-planning-isco-1213/proposalId)
+    (:required [:community-policy-planning-isco-1213/proposalId :community-policy-planning-isco-1213/title :community-policy-planning-isco-1213/scopeDescription :community-policy-planning-isco-1213/submittedAt :community-policy-planning-isco-1213/urgencyScore :community-policy-planning-isco-1213/isApproved :community-policy-planning-isco-1213/mandateSetId :community-policy-planning-isco-1213/evidenceId :community-policy-planning-isco-1213/decisionId])
+    (:invariant "∀ directive ∈ ActiveDirectives: ¬∃ controlPoint ∈ ActiveControlPoints : conflicts(directive, controlPoint)")
+    (:meaning "Hard invariant — an adopted directive that differs from an active registered control point must be flagged and held."))
+
+  (class :community-policy-planning-isco-1213/Directive
+    (:extends [:kotoba/Resource])
+    (:implements [:community-policy-planning-isco-1213/DomainGovernedArtifact])
+    (:primary-key :community-policy-planning-isco-1213/directiveId)
+    (:required [:community-policy-planning-isco-1213/directiveId :community-policy-planning-isco-1213/directiveText :community-policy-planning-isco-1213/adoptedAt :community-policy-planning-isco-1213/conflictCount :community-policy-planning-isco-1213/isActive :community-policy-planning-isco-1213/proposalId :community-policy-planning-isco-1213/controlPointId])
+    (:invariant "∀ directive ∈ AdoptedDirectives: ∃ decision ∈ Decisions : outcome(decision) = approve ∧ requiresHumanApproval(decision) = true")
+    (:meaning "Process invariant — no directive may be adopted without passing through the governor node with human-approval interrupt."))
+
+  (class :community-policy-planning-isco-1213/EvidenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-policy-planning-isco-1213/DomainGovernedArtifact])
+    (:primary-key :community-policy-planning-isco-1213/evidenceId)
+    (:required [:community-policy-planning-isco-1213/evidenceId :community-policy-planning-isco-1213/sourceProbe :community-policy-planning-isco-1213/measuredAt :community-policy-planning-isco-1213/confidenceScore :community-policy-planning-isco-1213/supportsProposal])
+    (:invariant "∀ decision ∈ Decisions : ∃ evidence ∈ EvidenceRecords : supports(evidence, decision) ∨ discretionary(decision)")
+    (:meaning "Audit invariant — every governance decision must be traceable to at least one evidence record or be explicitly marked as discretionary."))
+
+  (class :community-policy-planning-isco-1213/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-policy-planning-isco-1213/DomainGovernedArtifact])
+    (:primary-key :community-policy-planning-isco-1213/decisionId)
+    (:required [:community-policy-planning-isco-1213/decisionId :community-policy-planning-isco-1213/outcome :community-policy-planning-isco-1213/rationale :community-policy-planning-isco-1213/decidedAt :community-policy-planning-isco-1213/requiresHumanApproval])
+    (:invariant "∀ proposal ∈ Proposals: stateSequence(proposal) is monotonically non-decreasing in the pipeline order")
+    (:meaning "State invariant — a policy proposal transitions through intake → advise → govern → decide → commit/hold without backward transitions."))
+
+  (class :community-policy-planning-isco-1213/ControlPoint
+    (:extends [:kotoba/Resource])
+    (:implements [:community-policy-planning-isco-1213/DomainGovernedArtifact])
+    (:primary-key :community-policy-planning-isco-1213/controlPointId)
+    (:required [:community-policy-planning-isco-1213/controlPointId :community-policy-planning-isco-1213/checkpointName :community-policy-planning-isco-1213/sequenceOrder :community-policy-planning-isco-1213/isBlocking :community-policy-planning-isco-1213/lastEvaluatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance checkpoint in the policy pipeline where conflict detection and invariant checks are enforced."))
+
+  (relation :community-policy-planning-isco-1213/mandateContainsProposal
+    (:from :community-policy-planning-isco-1213/MandateSet)
+    (:to :community-policy-planning-isco-1213/PolicyProposal)
+    (:foreign-key :community-policy-planning-isco-1213/mandateSetId))
+
+  (relation :community-policy-planning-isco-1213/proposalYieldsDirective
+    (:from :community-policy-planning-isco-1213/PolicyProposal)
+    (:to :community-policy-planning-isco-1213/Directive)
+    (:foreign-key :community-policy-planning-isco-1213/proposalId))
+
+  (relation :community-policy-planning-isco-1213/evidenceSupportsProposal
+    (:from :community-policy-planning-isco-1213/EvidenceRecord)
+    (:to :community-policy-planning-isco-1213/PolicyProposal)
+    (:foreign-key :community-policy-planning-isco-1213/evidenceId))
+
+  (relation :community-policy-planning-isco-1213/decisionResolvesProposal
+    (:from :community-policy-planning-isco-1213/GovernanceDecision)
+    (:to :community-policy-planning-isco-1213/PolicyProposal)
+    (:foreign-key :community-policy-planning-isco-1213/decisionId))
+
+  (relation :community-policy-planning-isco-1213/controlPointGuardsDirective
+    (:from :community-policy-planning-isco-1213/ControlPoint)
+    (:to :community-policy-planning-isco-1213/Directive)
+    (:foreign-key :community-policy-planning-isco-1213/controlPointId))
+
+  (action :community-policy-planning-isco-1213/submit-policy-proposal
+    (:target :community-policy-planning-isco-1213/PolicyProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new policy proposal for governance review, validating scope against the registered mandate set."))
+
+  (action :community-policy-planning-isco-1213/adopt-directive
+    (:target :community-policy-planning-isco-1213/Directive)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally adopt a directive after it passes all control-point checks and governor approval."))
+
+  (action :community-policy-planning-isco-1213/record-evidence-probe
+    (:target :community-policy-planning-isco-1213/EvidenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a physical-AI measurement probe result as evidence supporting or challenging a proposal."))
+
+  (action :community-policy-planning-isco-1213/render-governance-decision
+    (:target :community-policy-planning-isco-1213/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a final governance decision (approve/hold/reject) from the governor node with full rationale."))
+
+  (action :community-policy-planning-isco-1213/evaluate-control-point
+    (:target :community-policy-planning-isco-1213/ControlPoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run deterministic invariant checks at a governance checkpoint and record the evaluation result."))
+
+)
