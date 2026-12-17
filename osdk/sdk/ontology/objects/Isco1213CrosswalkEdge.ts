@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Directive } from './Directive.js';
+import type { Isco1213ConceptNode } from './Isco1213ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,43 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ControlPoint {
+export namespace Isco1213CrosswalkEdge {
   export type PropertyKeys =
-    | 'checkpointName'
-    | 'controlPointId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'lastEvaluatedAt'
-    | 'sequenceOrder'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guardedDirectives: Directive.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1213ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckpointName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkpointName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ControlPointId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly controlPointId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace ControlPoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'MappingRelation'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace ControlPoint {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ControlPoint, ControlPoint.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1213CrosswalkEdge, Isco1213CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ControlPoint.Props = keyof ControlPoint.Props,
-  > = $Osdk.Instance<ControlPoint, OPTIONS, K>;
+    K extends keyof Isco1213CrosswalkEdge.Props = keyof Isco1213CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1213CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ControlPoint.Props = keyof ControlPoint.Props,
+    K extends keyof Isco1213CrosswalkEdge.Props = keyof Isco1213CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ControlPoint extends $ObjectTypeDefinition {
+export interface Isco1213CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ControlPoint';
-  primaryKeyApiName: 'controlPointId';
+  apiName: 'Isco1213CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ControlPoint.ObjectSet;
-    props: ControlPoint.Props;
-    linksType: ControlPoint.Links;
-    strictProps: ControlPoint.StrictProps;
-    requiredProps: 'controlPointId';
-    apiName: 'ControlPoint';
-    description: 'A governance checkpoint in the policy pipeline where conflict detection and invariant checks are enforced.';
-    displayName: 'Control Point';
+    objectSet: Isco1213CrosswalkEdge.ObjectSet;
+    props: Isco1213CrosswalkEdge.Props;
+    linksType: Isco1213CrosswalkEdge.Links;
+    strictProps: Isco1213CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1213CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1213 concepts to external registries.';
+    displayName: 'ISCO-1213 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,36 +160,42 @@ export interface ControlPoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guardedDirectives: $ObjectMetadata.Link<Directive, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1213ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'controlPointId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckpointName'
+       *   display name: 'CanonicalTargetId'
        */
-      checkpointName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ControlPointId'
+       *   display name: 'ConceptNodeId'
        */
-      controlPointId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface ControlPoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'MappingRelation'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface ControlPoint extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ControlPoint';
+    rid: 'ri.Isco1213CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'controlPointId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ControlPoint = {
+export const Isco1213CrosswalkEdge = {
   type: 'object',
-  apiName: 'ControlPoint',
+  apiName: 'Isco1213CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'controlPointId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ControlPoint',
+    rid: 'ri.Isco1213CrosswalkEdge',
   },
-} satisfies ControlPoint & { internalDoNotUseMetadata: { rid: string } } as ControlPoint;
+} satisfies Isco1213CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1213CrosswalkEdge;

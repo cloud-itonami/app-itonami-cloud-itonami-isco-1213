@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PolicyProposal } from './PolicyProposal.js';
+import type { Isco1213SchemeEntry } from './Isco1213SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EvidenceRecord {
+export namespace Isco1213Receipt {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evidenceId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredAt'
-    | 'sourceProbe'
-    | 'supportsProposal'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportedProposals: PolicyProposal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1213SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace EvidenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceId'
-     */
-    readonly evidenceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace EvidenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceProbe'
+     *   display name: 'ReceiptId'
      */
-    readonly sourceProbe: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SupportsProposal'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supportsProposal: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace EvidenceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EvidenceRecord, EvidenceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1213Receipt, Isco1213Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EvidenceRecord.Props = keyof EvidenceRecord.Props,
-  > = $Osdk.Instance<EvidenceRecord, OPTIONS, K>;
+    K extends keyof Isco1213Receipt.Props = keyof Isco1213Receipt.Props,
+  > = $Osdk.Instance<Isco1213Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EvidenceRecord.Props = keyof EvidenceRecord.Props,
+    K extends keyof Isco1213Receipt.Props = keyof Isco1213Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EvidenceRecord extends $ObjectTypeDefinition {
+export interface Isco1213Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EvidenceRecord';
-  primaryKeyApiName: 'evidenceId';
+  apiName: 'Isco1213Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EvidenceRecord.ObjectSet;
-    props: EvidenceRecord.Props;
-    linksType: EvidenceRecord.Links;
-    strictProps: EvidenceRecord.StrictProps;
-    requiredProps: 'evidenceId';
-    apiName: 'EvidenceRecord';
-    description: 'An evidence artifact supporting or challenging a policy proposal, collected via physical-AI measurement probes.';
-    displayName: 'Evidence Record';
+    objectSet: Isco1213Receipt.ObjectSet;
+    props: Isco1213Receipt.Props;
+    linksType: Isco1213Receipt.Links;
+    strictProps: Isco1213Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1213Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1213.';
+    displayName: 'ISCO-1213 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedProposals: $ObjectMetadata.Link<PolicyProposal, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco1213SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'evidenceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceId'
-       */
-      evidenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceProbe'
+       *   display name: 'ReceiptId'
        */
-      sourceProbe: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupportsProposal'
+       *   display name: 'RepositoryAnchorId'
        */
-      supportsProposal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EvidenceRecord';
+    rid: 'ri.Isco1213Receipt';
     status: 'ACTIVE';
-    titleProperty: 'evidenceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EvidenceRecord = {
+export const Isco1213Receipt = {
   type: 'object',
-  apiName: 'EvidenceRecord',
+  apiName: 'Isco1213Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'evidenceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EvidenceRecord',
+    rid: 'ri.Isco1213Receipt',
   },
-} satisfies EvidenceRecord & { internalDoNotUseMetadata: { rid: string } } as EvidenceRecord;
+} satisfies Isco1213Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1213Receipt;

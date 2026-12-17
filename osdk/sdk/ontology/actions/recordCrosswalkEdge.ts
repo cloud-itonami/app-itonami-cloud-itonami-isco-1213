@@ -8,19 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitPolicyProposal {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    decisionId: {
-      displayName: 'DecisionId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -28,12 +40,6 @@ export namespace submitPolicyProposal {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    evidenceId: {
-      displayName: 'EvidenceId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,38 +53,32 @@ export namespace submitPolicyProposal {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    mandateSetId: {
-      displayName: 'MandateSetId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    proposalId: {
-      displayName: 'ProposalId';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    scopeDescription: {
-      displayName: 'ScopeDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    submittedAt: {
-      displayName: 'SubmittedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    title: {
-      displayName: 'Title';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -89,12 +89,6 @@ export namespace submitPolicyProposal {
       nullable: true;
       type: 'timestamp';
     };
-    urgencyScore: {
-      displayName: 'UrgencyScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -104,36 +98,34 @@ export namespace submitPolicyProposal {
   };
 
   /**
-   * Submit a new policy proposal for governance review, validating scope against the registered mandate set.
+   * Record a verified crosswalk edge from ISCO-1213.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decisionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly evidenceId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly mandateSetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scopeDescription: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly urgencyScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -141,71 +133,70 @@ export namespace submitPolicyProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a new policy proposal for governance review, validating scope against the registered mandate set.
+     * Record a verified crosswalk edge from ISCO-1213.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitPolicyProposal.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitPolicyProposal.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submit a new policy proposal for governance review, validating scope against the registered mandate set.
+ * Record a verified crosswalk edge from ISCO-1213.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [decisionId]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [evidenceId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} [mandateSetId]
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} scopeDescription
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"double">} [urgencyScore]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitPolicyProposal extends ActionDefinition<submitPolicyProposal.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitPolicyProposal';
-    description: 'Submit a new policy proposal for governance review, validating scope against the registered mandate set.';
-    displayName: 'Submit Policy Proposal';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-1213.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      PolicyProposal: {
+      Isco1213CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitPolicyProposal.ParamsDefinition;
-    rid: 'ri.action.submit-policy-proposal';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-policy-proposal';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: submitPolicyProposal.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'submitPolicyProposal';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'submit-policy-proposal';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitPolicyProposal: submitPolicyProposal = {
-  apiName: 'submitPolicyProposal',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'submit-policy-proposal',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
