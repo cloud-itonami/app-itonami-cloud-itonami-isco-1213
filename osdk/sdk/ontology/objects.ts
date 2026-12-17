@@ -1,6 +1,6 @@
-export { ControlPoint } from './objects/ControlPoint.js';
-export { Directive } from './objects/Directive.js';
-export { EvidenceRecord } from './objects/EvidenceRecord.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { MandateSet } from './objects/MandateSet.js';
-export { PolicyProposal } from './objects/PolicyProposal.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco1213ConceptNode } from './objects/Isco1213ConceptNode.js';
+export { Isco1213CrosswalkEdge } from './objects/Isco1213CrosswalkEdge.js';
+export { Isco1213Receipt } from './objects/Isco1213Receipt.js';
+export { Isco1213SchemeEntry } from './objects/Isco1213SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
